@@ -700,7 +700,10 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
             {expanded && (
                 <div className="chat-bilingual-section chat-bilingual-section-translation">
                     {renderContent(bilingual.translated, "chat-bilingual-content")}
-                    <div className="chat-bilingual-footer">由微信提供翻译支持</div>
+                    <div className="chat-bilingual-footer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 2, display: "inline-block", verticalAlign: "-2px" }}><path d="M20 6L9 17l-5-5"/></svg>
+                        由微信提供翻译支持
+                    </div>
                 </div>
             )}
         </div>

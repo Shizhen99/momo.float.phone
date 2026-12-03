@@ -3180,8 +3180,8 @@
 }
 
 /* ── Bilingual text block ── */
-.chat-bubble-role-assistant:has(> .chat-bilingual-block),
-.chat-bubble-role-user:has(> .chat-bilingual-block) {
+.chat-bubble-role-assistant.chat-bubble-role-assistant:has(> .chat-bilingual-block),
+.chat-bubble-role-user.chat-bubble-role-user:has(> .chat-bilingual-block) {
   background: transparent !important;
   padding: 0 !important;
   box-shadow: none !important;
@@ -3199,7 +3199,7 @@
 .chat-bilingual-section {
   min-width: 0;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--ui-bubble-radius, 6px);
   box-shadow: var(--chat-bubble-shadow, 0 2px 6px rgba(0, 0, 0, 0.02));
   width: fit-content;
   max-width: 100%;
