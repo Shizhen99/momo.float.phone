@@ -683,7 +683,7 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
 
     return (
         <div className={`chat-bilingual-block ${className ?? ""}`.trim()}>
-            <div className="chat-bilingual-section">
+            <div className="chat-bilingual-section chat-bilingual-section-original">
                 {renderContent(bilingual.original, "chat-bilingual-content")}
             </div>
             <button
@@ -698,12 +698,10 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
                 {expanded ? "收起中文" : "中文"}
             </button>
             {expanded && (
-                <>
-                    <div className="chat-bilingual-divider" />
-                    <div className="chat-bilingual-section chat-bilingual-section-translation">
-                        {renderContent(bilingual.translated, "chat-bilingual-content")}
-                    </div>
-                </>
+                <div className="chat-bilingual-section chat-bilingual-section-translation">
+                    {renderContent(bilingual.translated, "chat-bilingual-content")}
+                    <div className="chat-bilingual-footer">由微信提供翻译支持</div>
+                </div>
             )}
         </div>
     );
