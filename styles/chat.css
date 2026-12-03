@@ -3122,6 +3122,13 @@
   max-width: 70%;
   word-break: break-word;
 }
+.voice-msg-text-bubble:has(.chat-bilingual-block) {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
 .voice-msg-text-bubble .chat-bilingual-block {
   background: transparent;
   border: none;
@@ -3131,11 +3138,12 @@
 .voice-msg-text-bubble .chat-bilingual-section-original {
   display: none !important;
 }
-.voice-msg-text-bubble .chat-bilingual-section {
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
+.voice-msg-text-bubble .chat-bilingual-section-translation {
+  background: var(--c-bubble-other, #ffffff);
+  color: var(--c-text-title);
+  padding: 10px 14px 4px !important;
+  border-radius: var(--ui-bubble-radius, 6px);
+  box-shadow: var(--chat-bubble-shadow, 0 2px 6px rgba(0, 0, 0, 0.02));
 }
 .chat-markdown p,
 .chat-markdown-paragraph {
@@ -3189,11 +3197,12 @@
 }
 
 /* ── Bilingual text block ── */
-.chat-bubble-role-assistant.chat-bubble-role-assistant:has(> .chat-bilingual-block),
-.chat-bubble-role-user.chat-bubble-role-user:has(> .chat-bilingual-block) {
+.chat-bubble-role-assistant.chat-bubble-role-assistant:has(.chat-bilingual-block),
+.chat-bubble-role-user.chat-bubble-role-user:has(.chat-bilingual-block) {
   background: transparent !important;
   padding: 0 !important;
   box-shadow: none !important;
+  border: none !important;
   overflow: visible !important;
 }
 
@@ -3257,6 +3266,10 @@
   align-self: flex-end;
 }
 
+.chat-bilingual-section-translation {
+  padding-bottom: 4px !important;
+}
+
 .chat-bilingual-section-translation,
 .chat-bilingual-section-translation .chat-markdown,
 .chat-bilingual-section-translation .chat-markdown p,
@@ -3273,11 +3286,13 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  margin-top: 8px;
-  padding-top: 6px;
+  margin-top: 6px;
+  padding-top: 4px;
+  padding-bottom: 0;
+  margin-bottom: 0;
   border-top: 0.5px solid rgba(0, 0, 0, 0.08);
   font-size: calc(10.5px * var(--app-text-scale, 1));
-  line-height: 1.3;
+  line-height: 1.2;
   font-style: normal;
   font-weight: 400;
   color: var(--c-icon);
