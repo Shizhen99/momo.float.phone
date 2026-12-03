@@ -6532,6 +6532,7 @@ export function ChatRoom({ session, onBack, onDeleted, onUserMessageSent, contac
                                             text={msg.displayProjected ? (renderMsg.mediaData?.label || "") : renderDisplayText(renderMsg.mediaData?.label || "", msg.role === "user" ? 1 : 2, false)}
                                             mode="markdown"
                                             defaultExpanded={session.collapseBilingualTranslation !== false ? false : true}
+                                            translationOnly
                                         />
                                     </div>
                                     {msg.role === "user" && <div className="w-[40px] shrink-0" />}

@@ -3128,6 +3128,15 @@
   box-shadow: none;
   padding: 0;
 }
+.voice-msg-text-bubble .chat-bilingual-section-original {
+  display: none !important;
+}
+.voice-msg-text-bubble .chat-bilingual-section {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
 .chat-markdown p,
 .chat-markdown-paragraph {
   margin: 0;

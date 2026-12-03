@@ -655,6 +655,7 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
     className,
     defaultExpanded = false,
     htmlFrameVariant,
+    translationOnly = false,
 }: {
     text: string;
     onActionSelect?: (text: string) => void;
@@ -662,6 +663,7 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
     className?: string;
     defaultExpanded?: boolean;
     htmlFrameVariant?: ChatHtmlFrameVariant;
+    translationOnly?: boolean;
 }) {
     const bilingual = splitBilingualText(text);
 
@@ -680,9 +682,11 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
 
     return (
         <div className={`chat-bilingual-block ${className ?? ""}`.trim()}>
-            <div className="chat-bilingual-section chat-bilingual-section-original">
-                {renderContent(bilingual.original, "chat-bilingual-content")}
-            </div>
+            {!translationOnly && (
+                <div className="chat-bilingual-section chat-bilingual-section-original">
+                    {renderContent(bilingual.original, "chat-bilingual-content")}
+                </div>
+            )}
             <div className="chat-bilingual-section chat-bilingual-section-translation">
                 {renderContent(bilingual.translated, "chat-bilingual-content")}
                 <div className="chat-bilingual-footer">
