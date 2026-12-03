@@ -1396,6 +1396,7 @@ export function ChatRoom({ session, onBack, onDeleted, onUserMessageSent, contac
         }
     };
     const [voiceTextIds, setVoiceTextIds] = useState<Set<string>>(new Set());
+    const [translatedMessageIds, setTranslatedMessageIds] = useState<Set<string>>(new Set());
     const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
     const [editingContent, setEditingContent] = useState("");
     const [editingResponseBatchId, setEditingResponseBatchId] = useState<string | null>(null);
@@ -5306,6 +5307,11 @@ export function ChatRoom({ session, onBack, onDeleted, onUserMessageSent, contac
                     <button onClick={() => (m.role === "assistant" ? handleEditResponseStart(m) : handleEditMessageStart(m))} className="ctx-menu-btn">
                         {m.role === "assistant" && (m.rawResponseText || m.editableResponseText) ? "编辑回复" : "编辑"}
                     </button>
+                    {splitBilingualText(m.content) && (
+                        <button onClick={() => { setTranslatedMessageIds(prev => { const next = new Set(prev); if (next.has(storedMessageId)) next.delete(storedMessageId); else next.add(storedMessageId); return next; }); setActiveMessageId(null); }} className="ctx-menu-btn">
+                            {translatedMessageIds.has(storedMessageId) ? "取消翻译" : "翻译"}
+                        </button>
+                    )}
                     {m.mediaType === "audio" && m.mediaData?.label && (
                         <button onClick={() => { setVoiceTextIds(prev => { const next = new Set(prev); if (next.has(m.id)) next.delete(m.id); else next.add(m.id); return next; }); setActiveMessageId(null); }} className="ctx-menu-btn">转文字</button>
                     )}
@@ -6475,7 +6481,7 @@ export function ChatRoom({ session, onBack, onDeleted, onUserMessageSent, contac
                                                 onMusicPlay={handleMusicCardPlay}
                                                 onActionSelect={(text) => chatTextInputRef.current?.appendText(text)}
                                                 onMeetingInviteAction={handleMeetingInviteAction}
-                                                defaultTranslationExpanded={session.collapseBilingualTranslation !== false ? false : true}
+                                                defaultTranslationExpanded={translatedMessageIds.has(getStoredActionMessageId(msg))}
                                             />
                                         </div>
                                         </div>}

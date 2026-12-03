@@ -655,6 +655,8 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
     className,
     defaultExpanded = false,
     htmlFrameVariant,
+    translated,
+    onTranslateToggle,
 }: {
     text: string;
     onActionSelect?: (text: string) => void;
@@ -662,12 +664,12 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
     className?: string;
     defaultExpanded?: boolean;
     htmlFrameVariant?: ChatHtmlFrameVariant;
+    translated?: boolean;
+    onTranslateToggle?: () => void;
 }) {
     const bilingual = splitBilingualText(text);
-    const [expanded, setExpanded] = useState(defaultExpanded);
-    useEffect(() => {
-        setExpanded(defaultExpanded);
-    }, [text, defaultExpanded]);
+    const showTranslation = translated !== undefined ? translated : defaultExpanded;
+
     const renderContent = (content: string, extraClass?: string) => {
         if (mode === "plain") return <PlainTextContent content={content} className={extraClass} />;
         return (
@@ -686,22 +688,14 @@ export const BilingualTextBlock = memo(function BilingualTextBlock({
             <div className="chat-bilingual-section chat-bilingual-section-original">
                 {renderContent(bilingual.original, "chat-bilingual-content")}
             </div>
-            <button
-                type="button"
-                className="chat-bilingual-toggle"
-                onClick={(e) => {
-                    e.stopPropagation();
-                    setExpanded(v => !v);
-                }}
-                aria-expanded={expanded}
-            >
-                {expanded ? "收起中文" : "中文"}
-            </button>
-            {expanded && (
+            {showTranslation && (
                 <div className="chat-bilingual-section chat-bilingual-section-translation">
                     {renderContent(bilingual.translated, "chat-bilingual-content")}
                     <div className="chat-bilingual-footer">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 2, display: "inline-block", verticalAlign: "-2px" }}><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="5.5" cy="5.5" r="5.5" fill="#999999"/>
+                            <path d="M3 5.5L4.8 7.3L8 3.8" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
                         由微信提供翻译支持
                     </div>
                 </div>

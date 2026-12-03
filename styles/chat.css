@@ -3261,6 +3261,9 @@
 }
 
 .chat-bilingual-footer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
   margin-top: 8px;
   padding-top: 6px;
   border-top: 0.5px solid rgba(0, 0, 0, 0.08);
