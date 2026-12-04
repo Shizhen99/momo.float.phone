@@ -544,8 +544,8 @@ export function StorySettingsPage(props: StorySettingsPageProps) {
       window.alert("请选择 TTF、OTF、WOFF 或 WOFF2 字体文件");
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
-      window.alert("字体文件不能超过 8MB，建议使用精简后的 WOFF2 字体");
+    if (file.size > 30 * 1024 * 1024) {
+      window.alert("字体文件不能超过 30MB，建议使用精简后的 WOFF2 字体");
       return;
     }
     const reader = new FileReader();
@@ -698,7 +698,7 @@ export function StorySettingsPage(props: StorySettingsPageProps) {
             }}
           />
           <button className="story-font-upload-button" type="button" onClick={() => fontFileRef.current?.click()}>
-            <span><strong>上传字体文件</strong><small>{props.uiPrefs.customFontDataUrl ? `${props.uiPrefs.customFontName || "已上传字体"} · 已自动应用` : "支持 TTF / OTF / WOFF / WOFF2，最大 8MB"}</small></span>
+            <span><strong>上传字体文件</strong><small>{props.uiPrefs.customFontDataUrl ? `${props.uiPrefs.customFontName || "已上传字体"} · 已自动应用` : "支持 TTF / OTF / WOFF / WOFF2，最大 30MB"}</small></span>
             <Upload size={16} />
           </button>
           <label className="story-settings-field">
